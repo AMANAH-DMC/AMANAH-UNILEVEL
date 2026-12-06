@@ -1487,7 +1487,7 @@ export default function AmanahApp() {
                   <div className="grid grid-cols-2 gap-5">
                     <div className="rounded-2xl overflow-hidden shadow-md aspect-[16/9] bg-stone-950">
                       <img
-                        src={products[3].image}
+                        src={products[3]?.image || undefined}
                         alt="Barakah Green Coffee Mix"
                         className="w-full h-full object-cover"
                         loading="lazy"
@@ -1495,7 +1495,7 @@ export default function AmanahApp() {
                     </div>
                     <div className="rounded-2xl overflow-hidden shadow-md aspect-[16/9] bg-stone-950">
                       <img
-                        src={products[6].image}
+                        src={products[6]?.image || undefined}
                         alt="JP MARKETING Spirulina Superfood"
                         className="w-full h-full object-cover"
                         loading="lazy"
