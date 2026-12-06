@@ -160,7 +160,7 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
                           <span className="text-xs text-slate-500">Quantity: {cart[product.product_code] || 0}</span>
                           <div className="flex gap-2">
                             <button aria-label={`Remove one ${product.name}`} onClick={() => add(product.product_code,-1)} className="rounded-lg border p-2"><Minus size={15}/></button>
-                            <button aria-label={`Add one ${product.name}`} onClick={() => add(product.code,1)} className="rounded-lg bg-emerald-900 p-2 text-white"><Plus size={15}/></button>
+                            <button aria-label={`Add one ${product.name}`} onClick={() => add(product.product_code,1)} className="rounded-lg bg-emerald-900 p-2 text-white"><Plus size={15}/></button>
                           </div>
                         </div>
                       </article>
