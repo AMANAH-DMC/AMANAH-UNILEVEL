@@ -19,7 +19,7 @@ const TYPES: { id: CustomerType; label: string }[] = [
   { id: 'mobile_stockist', label: 'Mobile Stockist' }, { id: 'branch_operator', label: 'Branch Operator' },
   { id: 'manager', label: 'Manager' },
 ];
-const PRODUCTS: Product[] = [];const peso = (n: number) => new Intl.NumberFormat('en-PH', { style:'currency', currency:'PHP' }).format(n);
+const peso = (n: number) => new Intl.NumberFormat('en-PH', { style:'currency', currency:'PHP' }).format(n);
 
 export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Profile; onSignOut: () => void }) {
   const [activeSection, setActiveSection] = useState<FrontDeskSection>('pos');
