@@ -7,6 +7,7 @@ import {
 import { supabase } from '../lib/supabase';
 import WithdrawalsManagement from './WithdrawalsManagement';
 import ProductPvManagement from './ProductPvManagement';
+import JpProductCatalogManagement from './JpProductCatalogManagement';
 import CommissionManagement from './CommissionManagement';
 import AdminSalesAccounting from './AdminSalesAccounting';
 import StaffAccountManagement from './StaffAccountManagement';
@@ -681,7 +682,7 @@ export default function AdminDashboard({
 
             {section === 'withdrawals' && <WithdrawalsManagement />}
             {section === 'commissions' && <CommissionManagement />}
-            {section === 'products' && <ProductPvManagement />}
+            {section === 'products' && <div className="space-y-6"><JpProductCatalogManagement /><ProductPvManagement /></div>}
             {section === 'sales' && <AdminSalesAccounting />}
             {section === 'operations' && (
               <AdminOperationsManagement mode="branches" />
