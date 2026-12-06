@@ -99,7 +99,9 @@ interface MediaItem {
   description: string;
 }
 
-const PRODUCTS_DATA: ProductItem[] = [];\n\nconst BENEFITS_DATA = [
+const PRODUCTS_DATA: ProductItem[] = [];
+
+const BENEFITS_DATA = [
   {
     icon: Sprout,
     title: 'Spirulina (Arthrospira / Blue-Green Algae)',
@@ -266,7 +268,8 @@ export default function AmanahApp() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   // Interactive Modals & Gallery State
-  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);\n  const [products, setProducts] = useState<ProductItem[]>([]);
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [products, setProducts] = useState<ProductItem[]>([]);
   const [activeMediaModal, setActiveMediaModal] = useState<MediaItem | null>(null);
   const [mediaFilter, setMediaFilter] = useState<'all' | 'video' | 'photo'>('all');
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
