@@ -121,7 +121,7 @@ export default function MobileStockistDashboard({ profile, onSignOut }: { profil
       <div className="mx-auto flex max-w-[1600px] flex-col gap-5 lg:flex-row px-4 py-6 sm:px-6 lg:px-8"><DashboardSidebar role="Mobile Stockist" onSignOut={onSignOut} /><div id="dashboard-content" className="min-w-0 flex-1 space-y-6"><DashboardProductHero />
         <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">AMANAH Mobile Stockist Portal</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">JP MARKETING Mobile Stockist Portal</p>
             <h1 className="mt-1 text-2xl font-bold text-slate-900">Welcome, {profile.full_name}</h1>
             <p className="text-sm text-slate-500">{profile.member_number} · Mobile Stockist</p>
           </div>
@@ -252,7 +252,7 @@ export default function MobileStockistDashboard({ profile, onSignOut }: { profil
             </div>
           </article>
         </section>
-        <p className="text-xs leading-relaxed text-slate-500">AMANAH records commission and payout confirmations only. It does not hold cash, maintain an e-wallet, or transfer money. A rejected request returns to your available commission calculation.</p>
+        <p className="text-xs leading-relaxed text-slate-500">JP MARKETING records commission and payout confirmations only. It does not hold cash, maintain an e-wallet, or transfer money. A rejected request returns to your available commission calculation.</p>
       </div>
       </div>
     </main>
