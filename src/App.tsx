@@ -3,7 +3,6 @@ import { supabase } from './lib/supabase';
 import AdminDashboard from './components/AdminDashboard';
 import DistributorDashboard from './components/DistributorDashboard';
 import BranchOperatorDashboard from './components/BranchOperatorDashboard';
-import ManagerDashboard from './components/ManagerDashboard';
 import MobileStockistDashboard from './components/MobileStockistDashboard';
 import FrontDeskDashboard from './components/FrontDeskDashboard';
 import {
@@ -814,7 +813,13 @@ export default function AmanahApp() {
       ) : memberProfile?.role === 'branch_operator' ? (
         <BranchOperatorDashboard profile={memberProfile} onSignOut={handleSignOut} />
       ) : memberProfile?.role === 'manager' ? (
-        <ManagerDashboard profile={memberProfile} onSignOut={handleSignOut} />
+        <main className="min-h-screen bg-slate-50 px-4 pt-32 pb-16">
+          <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <h1 className="text-xl font-bold text-slate-900">Manager dashboard discontinued</h1>
+            <p className="mt-3 text-sm leading-6 text-slate-600">Your Manager account and historical records remain intact. Please contact an administrator for assistance.</p>
+            <button type="button" onClick={handleSignOut} className="mt-6 rounded-xl bg-emerald-900 px-5 py-3 text-sm font-semibold text-white">Sign out</button>
+          </section>
+        </main>
       ) : memberProfile?.role === 'mobile_stockist' ? (
         <MobileStockistDashboard profile={memberProfile} onSignOut={handleSignOut} />
       ) : memberProfile?.role === 'front_desk' ? (
