@@ -427,7 +427,7 @@ export default function AdminDashboard({
         <aside className="w-full lg:w-72 bg-emerald-950 text-white lg:min-h-[calc(100vh-5rem)]">
           <div className="p-6 border-b border-white/10">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-xl bg-amber-400 text-emerald-950 grid place-items-center font-black">A</div>
+              <div className="h-11 w-11 rounded-xl bg-amber-400 text-emerald-950 grid place-items-center font-black">JP</div>
               <div><p className="font-bold tracking-wide">JP MARKETING ADMIN</p><p className="text-xs text-emerald-200">Control Center</p></div>
             </div>
           </div>
