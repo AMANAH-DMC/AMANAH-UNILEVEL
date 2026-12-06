@@ -87,7 +87,7 @@ export default function AdminFinancialReports(){
   const downloadExcel=()=>{
     if(!report)return;
     const summaryRows:unknown[][]=[
-      ['AMANAH - SALES & ACCOUNTING REPORT'],['Report type',period.toUpperCase()],
+      ['JP MARKETING - SALES & ACCOUNTING REPORT'],['Report type',period.toUpperCase()],
       ['Period start',report.from],['Period end',report.to],['Generated',report.generatedAt],
       ['Recorded sales transactions',report.orderCount],['Recorded sales total (PHP)',report.salesTotal],
       ['Recorded expenses count',report.expenses.length],['Recorded expenses total (PHP)',expenseTotal],
@@ -119,7 +119,7 @@ export default function AdminFinancialReports(){
     const categoryRows=Object.entries(categoryTotals).sort(([a],[b])=>a.localeCompare(b)).map(([category,total])=>[category,peso(total)]);
     const html='<!doctype html><html><head><meta charset="utf-8"><title>'+escapeHtml(reportTitle)+'</title><style>'+
       'body{font:12px Arial,sans-serif;color:#172033;margin:28px}h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:24px 0 8px}.muted{color:#586477}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0}.metric{border:1px solid #ccd3dc;padding:10px}.metric b{display:block;font-size:16px;margin-top:5px}table{border-collapse:collapse;width:100%;margin:8px 0 18px;page-break-inside:auto}th,td{border:1px solid #cbd2dc;padding:6px;text-align:left;vertical-align:top}th{background:#edf1f5}tr{page-break-inside:avoid}footer{margin-top:20px;font-size:10px;color:#586477}@media print{body{margin:12mm}@page{size:landscape;margin:12mm}}</style></head><body>'+
-      '<h1>AMANAH</h1><h2>'+escapeHtml(reportTitle)+'</h2><div class="muted">Period: '+escapeHtml(report.from)+' to '+escapeHtml(report.to)+' · Generated: '+escapeHtml(report.generatedAt)+'</div>'+
+      '<h1>JP MARKETING</h1><h2>'+escapeHtml(reportTitle)+'</h2><div class="muted">Period: '+escapeHtml(report.from)+' to '+escapeHtml(report.to)+' · Generated: '+escapeHtml(report.generatedAt)+'</div>'+
       '<div class="summary"><div class="metric">Recorded sales transactions<b>'+report.orderCount+'</b></div><div class="metric">Recorded sales total<b>'+escapeHtml(peso(report.salesTotal))+'</b></div><div class="metric">Recorded expenses<b>'+report.expenses.length+'</b></div><div class="metric">Recorded expenses total<b>'+escapeHtml(peso(expenseTotal))+'</b></div><div class="metric">Sales less recorded expenses<b>'+escapeHtml(peso(report.salesTotal-expenseTotal))+'</b></div></div>'+
       '<h2>Expense breakdown</h2>'+table(['Category','Total'],categoryRows)+
       '<h2>Sales transactions</h2>'+table(['Order','Date & time','Customer','Customer type','Recorded total'],salesRows)+
