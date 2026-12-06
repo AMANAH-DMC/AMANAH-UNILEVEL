@@ -227,6 +227,14 @@ export default function DistributorDashboard({ profile, onSignOut }: { profile: 
                   <p className="mt-3 text-3xl font-extrabold text-emerald-950 tabular-nums">{money(summary?.already_claimed)}</p>
                   <p className="mt-2 text-xs text-slate-500">Total commission already claimed</p>
                 </article>
+                <article className="flex min-h-48 flex-col justify-between rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 shadow-sm">
+                  <div className="flex items-center gap-2 text-amber-900"><Award className="h-5 w-5" /><span className="text-xs font-bold uppercase tracking-wide">Distributor Leadership Bonus</span></div>
+                  <div>
+                    <p className="mt-3 text-3xl font-extrabold text-emerald-950 tabular-nums">{loading ? '—' : money(summary?.leadership_approved)}</p>
+                    <p className="mt-2 text-xs font-medium text-amber-900">Total approved leadership bonus</p>
+                  </div>
+                  <p className="mt-3 border-t border-amber-200 pt-3 text-[11px] text-amber-900">16% total bonus pool · 1.6% per level · Levels 1–10</p>
+                </article>
                 <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div className="flex items-center gap-2 text-slate-500"><CircleCheck className="h-4 w-4" /><span className="text-xs font-semibold uppercase tracking-wide">Product Activation</span></div>
                   <div className="mt-3 flex items-center gap-2">
