@@ -55,18 +55,42 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_old public.product_pv_catalog%rowtype;
 begin
-  insert into public.product_pv_catalog
-    (product_code, product_name, pv, commissionable, is_active, updated_at, updated_by)
-  values
-    (new.product_code, new.name, new.pv, new.unilevel_eligible, new.is_active, now(), new.updated_by)
-  on conflict (product_code) do update
-    set product_name = excluded.product_name,
-        pv = excluded.pv,
-        commissionable = excluded.commissionable,
-        is_active = excluded.is_active,
-        updated_at = now(),
-        updated_by = excluded.updated_by;
+  select * into v_old
+    from public.product_pv_catalog
+   where product_code = new.product_code
+   for update;
+
+  if not found then
+    insert into public.product_pv_catalog
+      (product_code, product_name, pv, commissionable, is_active, updated_at, updated_by)
+    values
+      (new.product_code, new.name, new.pv, new.unilevel_eligible, new.is_active, now(), auth.uid());
+  elsif v_old.product_name is distinct from new.name
+     or v_old.pv is distinct from new.pv
+     or v_old.commissionable is distinct from new.unilevel_eligible
+     or v_old.is_active is distinct from new.is_active then
+    update public.product_pv_catalog
+       set product_name = new.name,
+           pv = new.pv,
+           commissionable = new.unilevel_eligible,
+           is_active = new.is_active,
+           updated_at = now(),
+           updated_by = auth.uid()
+     where product_code = new.product_code;
+
+    insert into public.product_pv_audit (
+      product_code, old_pv, new_pv,
+      old_commissionable, new_commissionable,
+      old_is_active, new_is_active, changed_by
+    ) values (
+      new.product_code, v_old.pv, new.pv,
+      v_old.commissionable, new.unilevel_eligible,
+      v_old.is_active, new.is_active, auth.uid()
+    );
+  end if;
   return new;
 end;
 $$;
