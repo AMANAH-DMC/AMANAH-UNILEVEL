@@ -30,6 +30,7 @@ create table if not exists public.jp_products (
 alter table public.jp_products enable row level security;
 revoke all on public.jp_products from anon, authenticated;
 grant select on public.jp_products to anon, authenticated;
+grant insert, update on public.jp_products to authenticated;
 
 drop policy if exists jp_products_public_read on public.jp_products;
 create policy jp_products_public_read on public.jp_products
