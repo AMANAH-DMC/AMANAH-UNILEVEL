@@ -156,7 +156,7 @@ export default function DistributorDashboard({ profile, onSignOut }: { profile: 
       <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:px-8">
         <aside className="amanah-sidebar flex shrink-0 flex-col rounded-[1.5rem] bg-emerald-950 p-4 text-white shadow-lg lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:w-60">
           <div className="border-b border-white/10 px-2 pb-5">
-            <p className="text-lg font-black tracking-[.16em]">AMANAH</p>
+            <p className="text-lg font-black tracking-[.16em]">JP MARKETING</p>
             <p className="mt-1 text-[10px] uppercase tracking-[.2em] text-emerald-200/70">Distributor workspace</p>
           </div>
           <p className="mt-5 px-3 text-[10px] font-bold uppercase tracking-[.2em] text-emerald-200/60">My sections</p>
@@ -188,7 +188,7 @@ export default function DistributorDashboard({ profile, onSignOut }: { profile: 
         <div className="min-w-0 flex-1 space-y-6">
           <header className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">AMANAH Member Portal</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">JP MARKETING Member Portal</p>
               <h1 className="mt-1 text-2xl font-bold text-slate-900">{navigation.find((item) => item.id === activeSection)?.label}</h1>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
                 <span>{profile.full_name} · {profile.member_number} · Distributor</span>

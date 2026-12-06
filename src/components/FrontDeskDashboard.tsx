@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LogOut, Plus, Minus, Trash2, Printer, ShoppingCart, CheckCircle2, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { ProductCodeIssuance } from './ProductCodePanels';
@@ -7,7 +7,7 @@ import FrontDeskExpenses from './FrontDeskExpenses';
 type Profile = { id: string; member_number: string; full_name: string; role: string; account_status: string };
 type CustomerType = 'walk_in' | 'distributor' | 'mobile_stockist' | 'branch_operator' | 'manager';
 type FrontDeskSection = 'pos' | 'codes' | 'expenses';
-type Product = { code: string; name: string; prices: Record<CustomerType, number> };
+type Product = { product_code: string; name: string; walk_in_price: number; distributor_price: number; mobile_stockist_price: number; branch_operator_price: number; manager_price: number; image_url: string };
 
 const SECTIONS: { id: FrontDeskSection; label: string; description: string }[] = [
   { id: 'pos', label: 'Point of Sale', description: 'Products, customer pricing, current order and receipt' },
@@ -19,27 +19,30 @@ const TYPES: { id: CustomerType; label: string }[] = [
   { id: 'mobile_stockist', label: 'Mobile Stockist' }, { id: 'branch_operator', label: 'Branch Operator' },
   { id: 'manager', label: 'Manager' },
 ];
-const PRODUCTS: Product[] = [
-  { code: 'spirulina', name: 'Spirulina', prices: { walk_in:350, distributor:304, mobile_stockist:273, branch_operator:227, manager:196 } },
-  { code: 'serpentina', name: 'Serpentina', prices: { walk_in:600, distributor:522, mobile_stockist:460, branch_operator:390, manager:336 } },
-  { code: 'glutagen_cee', name: 'Glutagen Cee', prices: { walk_in:600, distributor:522, mobile_stockist:460, branch_operator:390, manager:336 } },
-  { code: 'max_c_pro', name: 'Max C Pro', prices: { walk_in:1000, distributor:870, mobile_stockist:800, branch_operator:710, manager:620 } },
-  { code: 'baskug_coffee', name: 'Baskug', prices: { walk_in:450, distributor:391, mobile_stockist:355, branch_operator:317, manager:279 } },
-  { code: 'barakah_coffee', name: 'Barakah', prices: { walk_in:450, distributor:391, mobile_stockist:355, branch_operator:317, manager:279 } },
-  { code: 'herbal_oil', name: 'Herbal Oil', prices: { walk_in:180, distributor:156, mobile_stockist:140, branch_operator:125, manager:110 } },
-  { code: 'herbal_rub', name: 'Herbal Rub', prices: { walk_in:125, distributor:108, mobile_stockist:110, branch_operator:90, manager:77 } },
-];
 const peso = (n: number) => new Intl.NumberFormat('en-PH', { style:'currency', currency:'PHP' }).format(n);
 
 export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Profile; onSignOut: () => void }) {
   const [activeSection, setActiveSection] = useState<FrontDeskSection>('pos');
   const [type, setType] = useState<CustomerType>('walk_in');
   const [cart, setCart] = useState<Record<string, number>>({});
+  const [products, setProducts] = useState<Product[]>([]);
   const [customer, setCustomer] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState<{ number: string; total: number; lines: {name:string;qty:number;price:number}[]; customer:string; type:string; date:string } | null>(null);
-  const lines = useMemo(() => PRODUCTS.filter(p => (cart[p.code] || 0) > 0).map(p => ({ name:p.name, code:p.code, qty:cart[p.code], price:p.prices[type] })), [cart,type]);
+  useEffect(() => {
+    let mounted = true;
+    const loadProducts = async () => {
+      if (!supabase) return;
+      const { data, error: queryError } = await supabase.from('jp_products').select('product_code,name,walk_in_price,distributor_price,mobile_stockist_price,branch_operator_price,manager_price,image_url').eq('is_active', true).order('sort_order').order('name');
+      if (!mounted) return;
+      if (queryError) setError('Unable to load JP product catalog: ' + queryError.message);
+      else setProducts((data || []) as Product[]);
+    };
+    void loadProducts();
+    return () => { mounted = false; };
+  }, []);
+  const lines = useMemo(() => products.filter(p => (cart[p.product_code] || 0) > 0).map(p => ({ name:p.name, code:p.product_code, qty:cart[p.product_code], price:Number(({walk_in:p.walk_in_price,distributor:p.distributor_price,mobile_stockist:p.mobile_stockist_price,branch_operator:p.branch_operator_price,manager:p.manager_price})[type]) })), [products,cart,type]);
   const total = lines.reduce((sum, line) => sum + line.qty * line.price, 0);
   const add = (code: string, delta: number) => setCart(current => ({ ...current, [code]: Math.max(0, (current[code] || 0) + delta) }));
 
@@ -79,7 +82,7 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
       <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-4 py-6 lg:flex-row">
         <aside className="hidden w-64 shrink-0 flex-col rounded-[1.5rem] bg-emerald-950 p-4 text-white shadow-lg lg:flex">
           <div className="border-b border-white/10 px-2 pb-5">
-            <p className="text-lg font-black tracking-[.16em]">AMANAH</p>
+            <p className="text-lg font-black tracking-[.16em]">JP MARKETING</p>
             <p className="mt-1 text-[10px] uppercase tracking-[.2em] text-emerald-200/70">Front Desk Workspace</p>
           </div>
           <nav aria-label="Front Desk sections" className="mt-5 space-y-2">
@@ -107,7 +110,7 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
         <div className="min-w-0 flex-1 space-y-5">
           <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">AMANAH • Front Desk</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">JP MARKETING • Front Desk</p>
               <h1 className="mt-1 text-2xl font-black text-slate-900">{active.label}</h1>
               <p className="mt-1 text-sm text-slate-500">{active.description}</p>
             </div>
@@ -147,17 +150,17 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
                     <p className="mt-3 text-xs text-slate-500">Walk-in = SRP. Manager = Marketing Officer pricing.</p>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                    {PRODUCTS.map(product => (
-                      <article key={product.code} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                    {products.map(product => (
+                      <article key={product.product_code} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                         <div className="flex justify-between gap-2">
-                          <div><h3 className="font-bold text-slate-900">{product.name}</h3><p className="text-xs text-slate-400">{product.code}</p></div>
-                          <span className="font-extrabold text-emerald-900">{peso(product.prices[type])}</span>
+                          <div><h3 className="font-bold text-slate-900">{product.name}</h3><p className="text-xs text-slate-400">{product.product_code}</p></div>
+                          <span className="font-extrabold text-emerald-900">{peso(Number(({walk_in:product.walk_in_price,distributor:product.distributor_price,mobile_stockist:product.mobile_stockist_price,branch_operator:product.branch_operator_price,manager:product.manager_price})[type]))}</span>
                         </div>
                         <div className="mt-4 flex items-center justify-between">
-                          <span className="text-xs text-slate-500">Quantity: {cart[product.code] || 0}</span>
+                          <span className="text-xs text-slate-500">Quantity: {cart[product.product_code] || 0}</span>
                           <div className="flex gap-2">
-                            <button aria-label={`Remove one ${product.name}`} onClick={() => add(product.code,-1)} className="rounded-lg border p-2"><Minus size={15}/></button>
-                            <button aria-label={`Add one ${product.name}`} onClick={() => add(product.code,1)} className="rounded-lg bg-emerald-900 p-2 text-white"><Plus size={15}/></button>
+                            <button aria-label={`Remove one ${product.name}`} onClick={() => add(product.product_code,-1)} className="rounded-lg border p-2"><Minus size={15}/></button>
+                            <button aria-label={`Add one ${product.name}`} onClick={() => add(product.product_code,1)} className="rounded-lg bg-emerald-900 p-2 text-white"><Plus size={15}/></button>
                           </div>
                         </div>
                       </article>
@@ -176,7 +179,7 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
                         <div className="text-right font-bold">{peso(line.qty*line.price)}<button onClick={()=>add(line.code,-line.qty)} className="ml-auto block text-xs text-red-600"><Trash2 size={13}/></button></div>
                       </div>
                     ))}
-                    {!lines.length && <p className="py-8 text-center text-sm text-slate-400">Add products to begin an order.</p>}
+                    {!lines.length && <p className="py-8 text-center text-sm text-slate-400">No JP products are available yet. Ask an administrator to add products in Product Management.</p>}
                   </div>
                   <div className="flex justify-between border-t pt-4 text-lg font-black"><span>Total</span><span>{peso(total)}</span></div>
                   <button onClick={() => void checkout()} disabled={!lines.length||saving} className="mt-4 w-full rounded-xl bg-emerald-950 px-4 py-3 font-bold text-white disabled:opacity-50">

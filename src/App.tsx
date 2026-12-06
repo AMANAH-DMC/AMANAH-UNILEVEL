@@ -42,23 +42,23 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// EDITABLE BRAND & CONTENT CONFIGURATION — AMANAH PROJECT SYSTEM
+// EDITABLE BRAND & CONTENT CONFIGURATION — JP MARKETING PROJECT SYSTEM
 // Update these objects to easily customize initiatives, media, and company info.
 // ============================================================================
 
 const BRAND_CONFIG = {
-  name: 'AMANAH',
-  subtitle: 'Distribution & Marketing Co.',
+  name: 'JP MARKETING',
+  subtitle: 'Products • Distribution • Marketing',
   tagline: 'Building Opportunities • Empowering Communities',
   foundedYear: '2016',
   logoUrl:
-    'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/logo/logo/logo.jpg',
+    '',
   bannerUrl:
-    'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/banner/Gemini_Generated_Image_2mzmh32mzmh32mzm.jpg',
+    '',
   email: 'concierge@amanahproject.com',
   phone: '+63 (33) 555-0194',
   address: 'Brgy. Malungon, Zarraga, in front of Central School, Iloilo Province, Panay.',
-  facebookPageName: 'Amanah Distribution and Marketing Co.',
+  facebookPageName: 'JP MARKETING Distribution and Marketing Co.',
   socials: {
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',
@@ -98,185 +98,6 @@ interface MediaItem {
   videoUrl?: string;
   description: string;
 }
-
-const PRODUCTS_DATA: ProductItem[] = [
-  {
-    id: 'amanah-glutagen-cee',
-    name: 'Amanah Glutagen Cee (3-in-1 Beauty & Wellness)',
-    category: 'Glutathione • Collagen • Sodium Ascorbate',
-    price: 600,
-    tagline: '3-in-1 antioxidant, skin hydration, and collagen formation daily capsule support.',
-    shortDescription:
-      'Formulated with Glutathione, Oral Collagen, and Sodium Ascorbate (Vitamin C) to support antioxidant defense, skin elasticity, and healthy daily radiance.',
-    fullDescription:
-      'Amanah Glutagen Cee unites three synergistic beauty and cellular wellness nutrients in a convenient 500mg capsule format. Glutathione supports the body’s defense against oxidative stress, collagen supports skin hydration and elasticity, and Sodium Ascorbate supports normal collagen formation and antioxidant protection.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_erqnc3erqnc3erqn.jpg',
-    badge: '3-in-1 Beauty Support',
-    servingSize: '60 Capsules • 500mg (Net Wt. 15g)',
-    features: [
-      'Antioxidant Support with Glutathione',
-      'Skin Hydration & Elasticity Support with Collagen',
-      'Nutritional Support for Healthy Skin with Sodium Ascorbate',
-      'Informed by published nutritional & clinical ingredient research',
-    ],
-    usage: 'Take 1–2 capsules daily with water or as directed by your healthcare professional.',
-  },
-  {
-    id: 'amanah-baskug-coffee',
-    name: 'Baskug Herbal Coffee for Men',
-    category: 'Herbal Wellness • Daily Vitality • Active Lifestyle',
-    price: 450,
-    tagline: 'Tongkat Ali, Maca Root, and Agaricus Blazei Murrill complete men’s vitality coffee formula.',
-    shortDescription:
-      'A rich functional herbal coffee blend crafted with Tongkat Ali, Maca, and Agaricus Blazei Murrill to support daily vitality, energy, and an active lifestyle.',
-    fullDescription:
-      'Clinically inspired and formulated to provide comprehensive daily wellness for men, Baskug Coffee combines three renowned botanical ingredients—Tongkat Ali, Maca Root, and Agaricus Blazei Murrill—into an invigorating daily coffee ritual supporting stamina, active performance, and antioxidant balance.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_jybv4xjybv4xjybv.jpg',
-    badge: 'Men’s Vitality Formula',
-    servingSize: '10 Sachets per Pouch',
-    features: [
-      'Powered by Tongkat Ali, Maca Root & Agaricus Blazei Murrill',
-      'Supports daily vitality, stamina, and an active lifestyle',
-      'Botanical nutritional & antioxidant support',
-      'Convenient single-serve functional coffee sachets',
-    ],
-    usage: 'Empty 1 sachet into a cup of hot water, stir well, and enjoy daily.',
-  },
-  {
-    id: 'amanah-herbal-oil',
-    name: 'Amanah Cooling Herbal Oil',
-    category: 'Topical Comfort • Cooling Menthol Relief',
-    price: 180,
-    tagline: 'Powered by Menthol, Camphor, Eucalyptus, and Cloves for soothing everyday massage.',
-    shortDescription:
-      'Your everyday herbal massage companion delivering a refreshing cooling menthol sensation for muscle and body comfort.',
-    fullDescription:
-      'Amanah Herbal Oil combines time-honored aromatic botanicals—Menthol, Camphor, Eucalyptus, and Cloves—to deliver an immediate cooling, invigorating sensation ideal for soothing massage and everyday muscle or body discomfort.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_mjmdqumjmdqumjmd.jpg',
-    badge: 'Cooling Herbal Relief',
-    servingSize: 'Available in 10ml & 60ml Bottles',
-    features: [
-      'Refreshing menthol cooling comfort sensation',
-      'Ideal for soothing massage and everyday muscle comfort',
-      'Infused with Eucalyptus, Camphor & Clove botanicals',
-      'Fast-absorbing, non-greasy aromatic herbal feel',
-    ],
-    usage: 'Apply a generous amount onto desired area and massage gently until absorbed. For external use only.',
-  },
-  {
-    id: 'amanah-barakah-coffee',
-    name: 'Barakah Green Coffee Mix',
-    category: 'Green Energy • Daily Wellness & Metabolism',
-    price: 450,
-    tagline: 'Chlorogenic-acid-rich Green Arabica Coffee, L-Carnitine, and Whole-Grain Barley.',
-    shortDescription:
-      'A convenient daily wellness drink combining Green Arabica Coffee extract, L-Carnitine, and nutrient-rich Barley to support active energy metabolism.',
-    fullDescription:
-      'Barakah Green Coffee Mix blends unroasted Green Arabica Coffee beans—naturally rich in chlorogenic acids—with L-Carnitine for fatty-acid transport and whole-grain Barley for dietary fiber and daily wellness balance.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_s9qnxps9qnxps9qn.jpg',
-    badge: 'Green Energy Mix',
-    servingSize: '10 Sachets • Net Wt. 210g (21g x 10)',
-    features: [
-      'Chlorogenic-acid-rich Green Arabica Coffee Extract',
-      'Enriched with L-Carnitine to support energy metabolism',
-      'Fortified with whole-grain Barley, Garcinia, Green Tea & Mangosteen',
-      'No artificial colors or preservatives',
-    ],
-    usage: 'Dissolve 1 sachet in 150ml–180ml of hot or warm water, stir thoroughly, and enjoy.',
-  },
-  {
-    id: 'amanah-herbal-rub',
-    name: 'Amanah Herbal Rub',
-    category: 'Cooling • Soothing • Herbal Comfort Balm',
-    price: 125,
-    tagline: 'Menthol, Camphor, Eucalyptus, and Clove soothing topical balm for localized relief.',
-    shortDescription:
-      'A comforting topical herbal balm formulated with Menthol, Camphor, Eucalyptus, and Clove to ease everyday muscle tension and provide cooling-warming sensory relief.',
-    fullDescription:
-      'Designed for targeted topical application, Amanah Herbal Rub brings together Menthol, Camphor, Eucalyptus oil, and traditional Clove extract to provide fast-acting cooling and warming sensory relief for tired shoulders, knees, back, and muscles.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_toe9wxtoe9wxtoe9.jpg',
-    badge: 'Soothing Topical Rub',
-    servingSize: 'Travel & Family Jar Formats',
-    features: [
-      'Dual cooling & warming sensory comfort with Menthol & Camphor',
-      'Aromatic refreshment from Eucalyptus & Clove botanicals',
-      'Targeted soothing comfort for everyday muscle fatigue',
-      'Smooth balm texture easy to apply anytime, anywhere',
-    ],
-    usage: 'Rub gently onto temples, neck, shoulders, or sore muscles as needed. For external use only.',
-  },
-  {
-    id: 'amanah-serpentina',
-    name: 'Amanah Serpentina (Andrographis paniculata)',
-    category: 'Respiratory & Herbal Wellness Support',
-    price: 600,
-    tagline: '500mg pure Andrographis paniculata leaf capsules for seasonal & antioxidant support.',
-    shortDescription:
-      'Nature-inspired herbal capsules powered by Andrographis paniculata, traditionally and clinically researched for respiratory and antioxidant wellness.',
-    fullDescription:
-      'Amanah Serpentina harnesses standardized Andrographis paniculata—a revered botanical rich in bioactive andrographolides—to offer convenient daily plant-based respiratory, immune, and antioxidant wellness support.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_ut2yd8ut2yd8ut2y.jpg',
-    badge: '100% Natural Herbal',
-    servingSize: '50 Capsules • 500mg (Net Wt. 25g)',
-    features: [
-      'Powered by Andrographis paniculata (rich in andrographolides)',
-      'Supports respiratory & seasonal upper-tract wellness',
-      'Natural plant-based antioxidant support',
-      '50 easy-to-swallow 500mg vegetarian-friendly capsules',
-    ],
-    usage: 'Take 1 capsule daily with water after meals, or consult a qualified healthcare professional.',
-  },
-  {
-    id: 'amanah-spirulina',
-    name: 'Amanah Spirulina Superfood',
-    category: 'Nutrient-Dense Blue-Green Algae',
-    price: 350,
-    tagline: '100% natural blue-green algae tablets rich in plant protein, phycocyanin, vitamins & minerals.',
-    shortDescription:
-      'Whole-food blue-green algae tablets packed with plant protein, phycocyanin, antioxidants, and essential micronutrients for daily nourishment.',
-    fullDescription:
-      'Amanah Spirulina delivers pure, nutrient-dense blue-green algae in convenient daily tablets. Naturally abundant in complete plant protein, phycocyanin, vitamins, and minerals, it supports energy, antioxidant defense, and a nutrient-conscious lifestyle.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_vm18ixvm18ixvm18.jpg',
-    badge: 'Superfood Tablets',
-    servingSize: '100 Tablets • 100% Natural',
-    features: [
-      'Rich natural source of plant protein, vitamins & minerals',
-      'Contains phycocyanin and naturally occurring antioxidants',
-      'Supports a nutrient-conscious, active daily lifestyle',
-      '100 convenient tablets per bottle with zero artificial binders',
-    ],
-    usage: 'Take 2–4 tablets daily with a full glass of water.',
-  },
-  {
-    id: 'amanah-max-c-pro',
-    name: 'Max C Pro (Vitamins • Minerals • Antioxidant Support)',
-    category: 'Complete Daily Immune & Energy Formula',
-    price: 1000,
-    tagline: 'Sodium Ascorbate, Calcium Ascorbate, B-Complex, Magnesium, Vitamin D3, Zinc & Mangosteen.',
-    shortDescription:
-      'Complete daily nutritional support in one formula combining non-acidic Vitamin C, Vitamin D3, Zinc, B-Complex, Magnesium, and Mangosteen xanthones.',
-    fullDescription:
-      'Max C Pro brings together buffered Sodium & Calcium Ascorbate, Vitamin D3, Zinc, B-Complex, Magnesium, and Mangosteen extract to provide multi-system support for immune defense, energy metabolism, bone & muscle strength, and nervous system health.',
-    image:
-      'https://przfagsgcnesnbjcrksd.supabase.co/storage/v1/object/public/product%20image/product%20images/Gemini_Generated_Image_vt2wfmvt2wfmvt2w.jpg',
-    badge: 'Complete Multi-Support',
-    servingSize: '500mg Capsules / Blister Box',
-    features: [
-      'Immune Support: Sodium & Calcium Ascorbate + Vitamin D3 + Zinc',
-      'Antioxidant Support: Vitamin C + Mangosteen Xanthones',
-      'Energy & Nervous System Support: B-Complex + Magnesium',
-      'Bone & Muscle Function Support: Vitamin D3 + Magnesium',
-    ],
-    usage: 'Take 1 capsule daily with a meal and water, or as advised by your healthcare provider.',
-  },
-];
 
 const BENEFITS_DATA = [
   {
@@ -328,7 +149,7 @@ const MEDIA_ITEMS: MediaItem[] = [
     id: 'media-1',
     type: 'video',
     category: 'Project Documentary',
-    title: 'The Amanah Vision: Stewardship from Soil to Community',
+    title: 'The JP MARKETING Vision: Stewardship from Soil to Community',
     duration: '02:45',
     thumbnail:
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80',
@@ -336,7 +157,7 @@ const MEDIA_ITEMS: MediaItem[] = [
     videoUrl:
       'https://assets.mixkit.co/videos/preview/mixkit-flying-over-a-green-field-with-trees-42516-large.mp4',
     description:
-      'Discover how the Amanah Project System unites regenerative botanical agriculture with ethical community empowerment and transparent quality assurance.',
+      'Discover how the JP MARKETING Project System unites regenerative botanical agriculture with ethical community empowerment and transparent quality assurance.',
   },
   {
     id: 'media-2',
@@ -350,13 +171,13 @@ const MEDIA_ITEMS: MediaItem[] = [
     videoUrl:
       'https://assets.mixkit.co/videos/preview/mixkit-pouring-water-into-a-glass-with-ice-42937-large.mp4',
     description:
-      'See how effortlessly Amanah micro-milled greens dissolve in cool water, citrus infusions, and morning smoothies without clumping.',
+      'See how effortlessly JP MARKETING micro-milled greens dissolve in cool water, citrus infusions, and morning smoothies without clumping.',
   },
   {
     id: 'media-3',
     type: 'video',
     category: 'Member Stories',
-    title: 'Voices of Amanah: Partner & Family Journeys',
+    title: 'Voices of JP MARKETING: Partner & Family Journeys',
     duration: '03:18',
     thumbnail:
       'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80',
@@ -364,7 +185,7 @@ const MEDIA_ITEMS: MediaItem[] = [
     videoUrl:
       'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-outdoors-in-the-morning-42430-large.mp4',
     description:
-      'Community coordinators, parents, and wellness advocates share how the Amanah Project System elevated their daily routines and collective impact.',
+      'Community coordinators, parents, and wellness advocates share how the JP MARKETING Project System elevated their daily routines and collective impact.',
   },
   {
     id: 'media-4',
@@ -384,13 +205,13 @@ const MEDIA_ITEMS: MediaItem[] = [
     thumbnail:
       'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80',
     description:
-      'Every lot undergoes spectral chromatography and microbiological verification before receiving the Amanah seal of trust.',
+      'Every lot undergoes spectral chromatography and microbiological verification before receiving the JP MARKETING seal of trust.',
   },
   {
     id: 'media-6',
     type: 'photo',
     category: 'Lifestyle',
-    title: 'Mindful Mornings with Amanah Reserve',
+    title: 'Mindful Mornings with JP MARKETING Reserve',
     thumbnail:
       'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80',
     description:
@@ -399,7 +220,7 @@ const MEDIA_ITEMS: MediaItem[] = [
 ];
 
 // ============================================================================
- // AMANAH UNILEVEL ROLE CATALOG
+ // JP MARKETING UNILEVEL ROLE CATALOG
  // Role choice is a sign-in context only. The trusted account role must be
  // assigned and verified by the backend; this selector never grants access.
  // ============================================================================
@@ -415,10 +236,30 @@ const UNILEVEL_ROLES = [
 type UnilevelRoleId = typeof UNILEVEL_ROLES[number]['id'];
 
 // ============================================================================
-// MAIN APPLICATION COMPONENT — AMANAH PROJECT SYSTEM
+// MAIN APPLICATION COMPONENT — JP MARKETING PROJECT SYSTEM
 // ============================================================================
 
 export default function AmanahApp() {
+  useEffect(() => {
+    let mounted = true;
+    const loadJpProducts = async () => {
+      if (!supabase) return;
+      const { data, error } = await supabase.from('jp_products')
+        .select('id,product_code,name,category,tagline,short_description,full_description,image_url,badge,serving_size,features,usage,walk_in_price')
+        .eq('is_active', true).order('sort_order').order('name');
+      if (!mounted || error) return;
+      setProducts((data || []).map((row: any) => ({
+        id: row.product_code, name: row.name, category: row.category || '',
+        price: Number(row.walk_in_price || 0), tagline: row.tagline || '',
+        shortDescription: row.short_description || '', fullDescription: row.full_description || '',
+        image: row.image_url || '', badge: row.badge || '', servingSize: row.serving_size || '',
+        features: row.features || [], usage: row.usage || '',
+      })));
+    };
+    void loadJpProducts();
+    return () => { mounted = false; };
+  }, []);
+
   // Navigation & View State
   const [activeView, setActiveView] = useState<'landing' | 'portal'>('landing');
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
@@ -426,6 +267,7 @@ export default function AmanahApp() {
 
   // Interactive Modals & Gallery State
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [products, setProducts] = useState<ProductItem[]>([]);
   const [activeMediaModal, setActiveMediaModal] = useState<MediaItem | null>(null);
   const [mediaFilter, setMediaFilter] = useState<'all' | 'video' | 'photo'>('all');
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
@@ -455,7 +297,7 @@ export default function AmanahApp() {
   const [contactForm, setContactForm] = useState({
     fullName: '',
     email: '',
-    subject: 'Amanah Project Inquiry',
+    subject: 'JP MARKETING Project Inquiry',
     message: '',
   });
   const [contactStatus, setContactStatus] = useState({
@@ -522,7 +364,7 @@ export default function AmanahApp() {
     setContactForm((prev) => ({
       ...prev,
       subject: `Project & Product Inquiry: ${product.name}`,
-      message: `Assalamu Alaikum / Greetings Amanah Team,\n\nI would like to request more details regarding availability, member allocation, and specifications for ${product.name}.`,
+      message: `Assalamu Alaikum / Greetings JP MARKETING Team,\n\nI would like to request more details regarding availability, member allocation, and specifications for ${product.name}.`,
     }));
     navigateToSection('contact');
   };
@@ -605,7 +447,7 @@ export default function AmanahApp() {
       setContactForm({
         fullName: '',
         email: '',
-        subject: 'Amanah Project Inquiry',
+        subject: 'JP MARKETING Project Inquiry',
         message: '',
       });
     }, 650);
@@ -734,7 +576,7 @@ export default function AmanahApp() {
       }
       if (profile.account_status !== 'active') {
         await supabase.auth.signOut();
-        throw new Error('This member account is not active. Contact an AMANAH administrator.');
+        throw new Error('This member account is not active. Contact an JP MARKETING administrator.');
       }
       if (profile.role !== selectedRole) {
         await supabase.auth.signOut();
@@ -795,7 +637,7 @@ export default function AmanahApp() {
           setActiveView('portal');
           setAuthFeedback({ loading: false, status: 'configured_ready', message: 'You are signed in, but your member profile is not enrolled yet. Enter your full legal name and Admin-issued activation code to complete enrollment.' });
         } else {
-          setAuthFeedback({ loading: false, status: 'validation_error', message: 'Your member profile is not active. Contact an AMANAH administrator.' });
+          setAuthFeedback({ loading: false, status: 'validation_error', message: 'Your member profile is not active. Contact an JP MARKETING administrator.' });
         }
       } catch (profileError) {
         if (active) {
@@ -825,18 +667,22 @@ export default function AmanahApp() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Left: Official Amanah Brand Logo */}
+          {/* Left: Official JP MARKETING Brand Logo */}
           <button
             onClick={() => navigateToSection('home')}
             className="flex items-center gap-3 text-left group focus:outline-none"
-            aria-label="Amanah Distribution and Marketing Co. Home"
+            aria-label="JP MARKETING Distribution and Marketing Co. Home"
           >
             <div className="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-md border border-amber-400/50 overflow-hidden group-hover:scale-105 transition-transform shrink-0">
-              <img
-                src={BRAND_CONFIG.logoUrl}
-                alt="Amanah Distribution and Marketing Co. Logo"
-                className="w-full h-full object-contain rounded-lg"
-              />
+              {BRAND_CONFIG.logoUrl ? (
+                <img
+                  src={BRAND_CONFIG.logoUrl}
+                  alt="JP MARKETING logo"
+                  className="w-full h-full object-contain rounded-lg"
+                />
+              ) : (
+                <span className="text-emerald-950 text-sm font-black tracking-tight">JP</span>
+              )}
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -882,7 +728,7 @@ export default function AmanahApp() {
             ))}
           </nav>
 
-          {/* Right: POS Cart Button + Amanah System Portal CTA + Mobile Hamburger */}
+          {/* Right: POS Cart Button + JP MARKETING System Portal CTA + Mobile Hamburger */}
           <div className="flex items-center gap-2.5 sm:gap-3">
 
 
@@ -951,7 +797,7 @@ export default function AmanahApp() {
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-900 text-white font-semibold"
               >
                 <Lock className="w-4 h-4 text-amber-400" />
-                <span>Amanah Member & Coordinator Portal</span>
+                <span>JP MARKETING Member & Coordinator Portal</span>
               </button>
             </div>
           </div>
@@ -959,7 +805,7 @@ export default function AmanahApp() {
       </header>
 
       {/* =====================================================================
-          CONDITIONAL VIEW: SUPABASE-READY AMANAH SYSTEM PORTAL OR LANDING PAGE
+          CONDITIONAL VIEW: SUPABASE-READY JP MARKETING SYSTEM PORTAL OR LANDING PAGE
          ===================================================================== */}
       {activeView === 'portal' ? (memberProfile?.role === 'admin' ? (
         <AdminDashboard profile={memberProfile} onSignOut={handleSignOut} />
@@ -985,10 +831,10 @@ export default function AmanahApp() {
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-6">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Amanah Project Gateway</span>
+                  <span>JP MARKETING Project Gateway</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-bold leading-tight mb-4">
-                  Welcome to the Amanah Project System Portal
+                  Welcome to the JP MARKETING Project System Portal
                 </h1>
                 <p className="text-emerald-100/80 text-sm leading-relaxed">
                   Sign in to access your project ledger, manage community botanical allocations, verify Halal & COA batch certificates, and coordinate hub activities.
@@ -1099,7 +945,7 @@ export default function AmanahApp() {
               <div className="mb-6">
                 <h2 className="text-2xl font-bold text-slate-900">
                   {authMode === 'login' && (portalAccess === 'admin' ? 'Admin Portal Sign In' : portalAccess === 'front_desk' ? 'Front Desk Sign In' : 'Member Sign In')}
-                  {authMode === 'register' && 'Register an Amanah Member Profile'}
+                  {authMode === 'register' && 'Register an JP MARKETING Member Profile'}
                   {authMode === 'forgot' && 'Recover Portal Access'}
                 </h2>
                 <p className="text-sm text-slate-500 mt-1">
@@ -1300,7 +1146,7 @@ export default function AmanahApp() {
                     {authFeedback.loading
                       ? 'Connecting securely...'
                       : authMode === 'login'
-                      ? 'Access Amanah System'
+                      ? 'Access JP MARKETING System'
                       : authMode === 'register'
                       ? 'Submit Enrollment'
                       : 'Send Password Reset Link'}
@@ -1349,7 +1195,7 @@ export default function AmanahApp() {
               <div className="mt-6 pt-6 border-t border-slate-100 text-center text-sm text-slate-600">
                 {authMode === 'login' ? (
                   <p>
-                    New to the Amanah Project System?{' '}
+                    New to the JP MARKETING Project System?{' '}
                     <button
                       type="button"
                       onClick={() => setAuthMode('register')}
@@ -1360,7 +1206,7 @@ export default function AmanahApp() {
                   </p>
                 ) : (
                   <p>
-                    Already registered in the Amanah System?{' '}
+                    Already registered in the JP MARKETING System?{' '}
                     <button
                       type="button"
                       onClick={() => setAuthMode('login')}
@@ -1383,11 +1229,11 @@ export default function AmanahApp() {
             id="home"
             className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden bg-emerald-950"
           >
-            {/* Official Amanah Full-Bleed Banner Backdrop */}
+            {/* Official JP MARKETING Full-Bleed Banner Backdrop */}
             <div className="absolute inset-0 z-0">
               <img
-                src={BRAND_CONFIG.bannerUrl}
-                alt="Amanah Distribution and Marketing Co. — Building Opportunities, Empowering Communities, Growing Together"
+                src={BRAND_CONFIG.bannerUrl || undefined}
+                alt="JP MARKETING Distribution and Marketing Co. — Building Opportunities, Empowering Communities, Growing Together"
                 className="w-full h-full object-cover object-center"
               />
               {/* Multi-layered dark botanical gradient overlay for crisp text legibility */}
@@ -1412,7 +1258,7 @@ export default function AmanahApp() {
                   </h1>
 
                   <p className="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed font-normal">
-                    Amanah connects ethical botanical distribution, certified wellness formulations, and community-driven hubs so families and partners can grow with trust and purpose.
+                    JP MARKETING connects ethical botanical distribution, certified wellness formulations, and community-driven hubs so families and partners can grow with trust and purpose.
                   </p>
 
                   {/* Dual Primary CTAs */}
@@ -1421,7 +1267,7 @@ export default function AmanahApp() {
                       onClick={() => navigateToSection('products')}
                       className="px-7 py-4 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-emerald-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-950/30 transition-all inline-flex items-center gap-2.5 group"
                     >
-                      <span>Explore Amanah Reserves</span>
+                      <span>Explore JP MARKETING Reserves</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
 
@@ -1463,8 +1309,8 @@ export default function AmanahApp() {
                     <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 sm:p-6 shadow-2xl text-white">
                       <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mb-5 bg-stone-950">
                         <img
-                          src={PRODUCTS_DATA[0].image}
-                          alt={PRODUCTS_DATA[0].name}
+                          src={products[0]?.image || undefined}
+                          alt={products[0]?.name || 'JP Products'}
                           className="w-full h-full object-contain"
                         />
                         <div className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-emerald-950/85 backdrop-blur-md border border-amber-400/40 text-amber-300 text-xs font-semibold">
@@ -1475,13 +1321,13 @@ export default function AmanahApp() {
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <p className="text-xs uppercase tracking-widest text-amber-300 font-semibold">
-                            Amanah Distribution & Marketing Co.
+                            JP MARKETING Distribution & Marketing Co.
                           </p>
                           <h2 className="text-xl font-bold text-white mt-1">
-                            {PRODUCTS_DATA[0].name}
+                            {products[0]?.name || 'Your JP Products'}
                           </h2>
                           <p className="text-xs sm:text-sm text-emerald-100/80 mt-1.5 leading-relaxed">
-                            {PRODUCTS_DATA[0].shortDescription}
+                            {products[0]?.shortDescription || 'Your product album is ready. JP products added by an administrator will appear here.'}
                           </p>
                         </div>
                       </div>
@@ -1492,7 +1338,7 @@ export default function AmanahApp() {
                           <span>Research-Informed & Verified</span>
                         </div>
                         <button
-                          onClick={() => setSelectedProduct(PRODUCTS_DATA[0])}
+                          onClick={() => products[0] && setSelectedProduct(products[0])}
                           className="text-xs font-bold uppercase tracking-wider text-amber-300 hover:text-amber-200 inline-flex items-center gap-1"
                         >
                           <span>Inspect Sheet</span>
@@ -1507,17 +1353,17 @@ export default function AmanahApp() {
           </section>
 
           {/* =================================================================
-              3. AMANAH PRODUCT GALLERY SECTION
+              3. JP MARKETING PRODUCT GALLERY SECTION
              ================================================================= */}
           <section id="products" className="py-20 sm:py-28 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               {/* Section Header */}
               <div className="max-w-3xl mx-auto text-center mb-16">
                 <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-widest mb-3">
-                  Official Amanah Product Gallery
+                  Official JP MARKETING Product Gallery
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-emerald-950 tracking-tight">
-                  Wellness Reserves Crafted with Amanah
+                  Wellness Reserves Crafted with JP MARKETING
                 </h2>
                 <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
                   Explore our complete line of botanical capsules, functional coffees, topical herbal balms & oils, and daily nutrient formulas—add directly to your POS order or inspect full formulation sheets.
@@ -1526,7 +1372,8 @@ export default function AmanahApp() {
 
               {/* Responsive Product Grid */}
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
-                {PRODUCTS_DATA.map((product) => (
+                {!products.length && <div className="sm:col-span-2 lg:col-span-4 rounded-2xl border border-dashed border-emerald-300 bg-white p-10 text-center text-slate-500">JP product album is ready. New products and photos added by an administrator will appear here.</div>}
+                {products.map((product) => (
                   <article
                     key={product.id}
                     className="group bg-[#FAFBF9] rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-700/30 transition-all duration-300 flex flex-col justify-between"
@@ -1623,7 +1470,7 @@ export default function AmanahApp() {
                   <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/10] bg-emerald-950">
                     <img
                       src={BRAND_CONFIG.bannerUrl}
-                      alt="Amanah Distribution and Marketing Co. Operations & Community"
+                      alt="JP MARKETING Distribution and Marketing Co. Operations & Community"
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
@@ -1640,7 +1487,7 @@ export default function AmanahApp() {
                   <div className="grid grid-cols-2 gap-5">
                     <div className="rounded-2xl overflow-hidden shadow-md aspect-[16/9] bg-stone-950">
                       <img
-                        src={PRODUCTS_DATA[3].image}
+                        src={products[3].image}
                         alt="Barakah Green Coffee Mix"
                         className="w-full h-full object-cover"
                         loading="lazy"
@@ -1648,8 +1495,8 @@ export default function AmanahApp() {
                     </div>
                     <div className="rounded-2xl overflow-hidden shadow-md aspect-[16/9] bg-stone-950">
                       <img
-                        src={PRODUCTS_DATA[6].image}
-                        alt="Amanah Spirulina Superfood"
+                        src={products[6].image}
+                        alt="JP MARKETING Spirulina Superfood"
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
@@ -1668,7 +1515,7 @@ export default function AmanahApp() {
                   </h2>
 
                   <p className="text-slate-600 leading-relaxed">
-                    Founded in {BRAND_CONFIG.foundedYear}, Amanah Distribution and Marketing Co. operates on the enduring principle of <strong className="text-emerald-950">Amanah</strong>—trustworthiness, accountability, and shared responsibility. Our project system unites quality-tested botanical formulations with transparent distribution and community livelihoods.
+                    Founded in {BRAND_CONFIG.foundedYear}, JP MARKETING Distribution and Marketing Co. operates on the enduring principle of <strong className="text-emerald-950">JP MARKETING</strong>—trustworthiness, accountability, and shared responsibility. Our project system unites quality-tested botanical formulations with transparent distribution and community livelihoods.
                   </p>
 
                   {/* Mission & Vision Cards */}
@@ -1700,7 +1547,7 @@ export default function AmanahApp() {
                     </h4>
                     <div className="flex flex-wrap gap-2.5">
                       {[
-                        'Amanah (Sacred Trust)',
+                        'JP MARKETING (Sacred Trust)',
                         'Halal & Quality Integrity',
                         'Community Empowerment',
                         'Transparent Stewardship',
@@ -1775,7 +1622,7 @@ export default function AmanahApp() {
                   Product Knowledge & Research Guide
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-                  Amanah Product Knowledge & Target Body Systems
+                  JP MARKETING Product Knowledge & Target Body Systems
                 </h2>
                 <p className="mt-4 text-base sm:text-lg text-emerald-100/80 leading-relaxed">
                   Explore research-informed product knowledge for Spirulina, Serpentina, Herbal Oil, Glutagen Cee, and Herbal Rub—including the body organs and systems each is best suited to support.
@@ -1822,7 +1669,7 @@ export default function AmanahApp() {
                     Field & Community Chronicles
                   </span>
                   <h2 className="text-3xl sm:text-4xl font-bold text-emerald-950">
-                    Amanah Media & Harvest Gallery
+                    JP MARKETING Media & Harvest Gallery
                   </h2>
                   <p className="text-slate-600 mt-2 max-w-xl">
                     Witness our partner farms, Halal laboratory verification, and community gatherings across the network.
@@ -1949,13 +1796,13 @@ export default function AmanahApp() {
                 <div className="lg:col-span-5 space-y-8">
                   <div>
                     <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-widest mb-3">
-                      Connect With Amanah
+                      Connect With JP MARKETING
                     </span>
                     <h2 className="text-3xl sm:text-4xl font-bold text-emerald-950">
                       Reach Out to Our Project Secretariat
                     </h2>
                     <p className="text-slate-600 mt-3 leading-relaxed">
-                      Have questions regarding product allocations, Halal certifications, establishing a regional Amanah hub, or member onboarding? Our team is ready to assist.
+                      Have questions regarding product allocations, Halal certifications, establishing a regional JP MARKETING hub, or member onboarding? Our team is ready to assist.
                     </p>
                   </div>
 
@@ -2025,7 +1872,7 @@ export default function AmanahApp() {
                 <div className="lg:col-span-7">
                   <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80">
                     <h3 className="text-2xl font-bold text-emerald-950 mb-2">
-                      Send an Inquiry to Amanah
+                      Send an Inquiry to JP MARKETING
                     </h3>
                     <p className="text-sm text-slate-500 mb-6">
                       Complete the form below and a project coordinator will respond within one business day.
@@ -2037,7 +1884,7 @@ export default function AmanahApp() {
                         <div>
                           <p className="font-bold text-sm">Inquiry Logged</p>
                           <p className="text-xs sm:text-sm mt-0.5">
-                            Thank you for reaching out to the Amanah Project System. Our secretariat has recorded your message and will reply shortly.
+                            Thank you for reaching out to the JP MARKETING Project System. Our secretariat has recorded your message and will reply shortly.
                           </p>
                         </div>
                       </div>
@@ -2146,7 +1993,7 @@ export default function AmanahApp() {
                 <div className="w-11 h-11 rounded-xl bg-white p-0.5 border border-amber-400/50 flex items-center justify-center overflow-hidden shrink-0">
                   <img
                     src={BRAND_CONFIG.logoUrl}
-                    alt="Amanah Distribution and Marketing Co. Logo"
+                    alt="JP MARKETING Distribution and Marketing Co. Logo"
                     className="w-full h-full object-contain rounded-lg"
                   />
                 </div>
@@ -2212,10 +2059,10 @@ export default function AmanahApp() {
             {/* Product Links */}
             <div className="lg:col-span-3 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-widest text-amber-300">
-                Amanah Reserves
+                JP MARKETING Reserves
               </h4>
               <ul className="space-y-2.5 text-sm">
-                {PRODUCTS_DATA.map((prod) => (
+                {products.map((prod) => (
                   <li key={prod.id}>
                     <button
                       onClick={() => setSelectedProduct(prod)}
@@ -2245,7 +2092,7 @@ export default function AmanahApp() {
                   className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 px-4 py-2.5 rounded-xl transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Amanah System Portal</span>
+                  <span>JP MARKETING System Portal</span>
                 </button>
               </div>
             </div>
@@ -2272,7 +2119,7 @@ export default function AmanahApp() {
             </div>
           </div>
           <p className="mt-4 text-[11px] text-emerald-200/45 leading-relaxed">
-            Wellness Notice: Amanah Project System botanical reserves are whole-food dietary supplements intended to complement a balanced diet and active lifestyle. They are not intended to diagnose, treat, cure, or prevent any medical condition.
+            Wellness Notice: JP MARKETING Project System botanical reserves are whole-food dietary supplements intended to complement a balanced diet and active lifestyle. They are not intended to diagnose, treat, cure, or prevent any medical condition.
           </p>
         </div>
       </footer>
@@ -2476,8 +2323,8 @@ export default function AmanahApp() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <h3 className="text-xl font-bold text-emerald-950">
                 {legalModal === 'privacy'
-                  ? 'Amanah Data Privacy Policy'
-                  : 'Terms & Amanah Charter Governance'}
+                  ? 'JP MARKETING Data Privacy Policy'
+                  : 'Terms & JP MARKETING Charter Governance'}
               </h3>
               <button
                 onClick={() => setLegalModal(null)}
@@ -2490,7 +2337,7 @@ export default function AmanahApp() {
               {legalModal === 'privacy' ? (
                 <>
                   <p>
-                    The Amanah Project System treats member and visitor information as a sacred trust. Data submitted through our secretariat inquiry forms or member portal is encrypted in transit and processed strictly to manage project allocations, member profiles, and requested updates.
+                    The JP MARKETING Project System treats member and visitor information as a sacred trust. Data submitted through our secretariat inquiry forms or member portal is encrypted in transit and processed strictly to manage project allocations, member profiles, and requested updates.
                   </p>
                   <p>
                     We never sell, rent, or disclose member records to unauthorized third parties. Authentication sessions are architected for token-based security via Supabase Auth.
@@ -2499,7 +2346,7 @@ export default function AmanahApp() {
               ) : (
                 <>
                   <p>
-                    Welcome to the Amanah Project System. By accessing this platform, reviewing product specifications, or utilizing the member portal, you agree to uphold our ethical stewardship guidelines and transparent community standards.
+                    Welcome to the JP MARKETING Project System. By accessing this platform, reviewing product specifications, or utilizing the member portal, you agree to uphold our ethical stewardship guidelines and transparent community standards.
                   </p>
                   <p>
                     All botanical formulations are provided for general nutritional wellness. Always consult a qualified healthcare professional before making significant changes to your dietary regimen.

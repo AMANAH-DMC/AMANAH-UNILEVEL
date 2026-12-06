@@ -16,7 +16,7 @@ class AppErrorBoundary extends React.Component<React.PropsWithChildren, ErrorBou
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error('AMANAH application render error:', error, info.componentStack);
+    console.error('JP MARKETING application render error:', error, info.componentStack);
   }
 
   render() {
@@ -24,7 +24,7 @@ class AppErrorBoundary extends React.Component<React.PropsWithChildren, ErrorBou
       return (
         <main role="alert" className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
           <section className="max-w-xl w-full rounded-2xl border border-red-200 bg-white p-6 shadow-sm">
-            <h1 className="text-xl font-bold text-slate-900">AMANAH could not display this page</h1>
+            <h1 className="text-xl font-bold text-slate-900">JP MARKETING could not display this page</h1>
             <p className="mt-2 text-sm text-slate-600">
               The application encountered an unexpected error. Your account and database records have not been changed by this display error.
             </p>
