@@ -1,6 +1,6 @@
 -- JP MARKETING member identity rebrand.
--- Changes member-number prefixes from AM to JP and renames the specified
--- Distributor login from amanah-dmc to jp001. UUIDs and all relational history
+-- Changes member-number prefixes from AM to JP and renames the first
+-- Distributor login from amanah to jp001. UUIDs and all relational history
 -- remain unchanged. Future member numbers are normalized before insert.
 begin;
 
@@ -12,10 +12,10 @@ declare
 begin
   select user_id into v_target_id
   from public.member_login_usernames
-  where username = 'amanah-dmc';
+  where username = 'amanah';
 
   if v_target_id is null then
-    raise exception 'Distributor username amanah-dmc was not found; no changes were applied';
+    raise exception 'Distributor username amanah was not found; no changes were applied';
   end if;
 
   select role::text into v_target_role
@@ -23,7 +23,7 @@ begin
   where id = v_target_id;
 
   if v_target_role is distinct from 'distributor' then
-    raise exception 'The account amanah-dmc is not a Distributor; no changes were applied';
+    raise exception 'The account amanah is not a Distributor; no changes were applied';
   end if;
 
   select user_id into v_conflict_id
@@ -51,15 +51,11 @@ update public.member_profiles
 set member_number = regexp_replace(member_number::text, '^AM', 'JP')
 where member_number::text like 'AM%';
 
--- Rename only the specifically requested Distributor login.
+-- Rename only the confirmed first Distributor account.
 update public.member_login_usernames
 set username = 'jp001',
     updated_at = now()
-where user_id = (
-  select user_id
-  from public.member_login_usernames
-  where username = 'amanah-dmc'
-);
+where user_id = (select user_id from public.member_login_usernames where username = 'amanah');
 
 -- Ensure newly registered accounts also receive JP-prefixed member numbers.
 create or replace function public.jp_normalize_member_number_prefix()
