@@ -192,7 +192,7 @@ export default function DistributorDashboard({ profile, onSignOut }: { profile: 
               <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">JP MARKETING Member Portal</p>
               <h1 className="mt-1 text-2xl font-bold text-slate-900">{navigation.find((item) => item.id === activeSection)?.label}</h1>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                <span>{profile.full_name} · {profile.member_number} · Distributor</span>
+                <span>{profile.member_number}</span>
                 {activationStatus && (
                   <span
                     role="status"
