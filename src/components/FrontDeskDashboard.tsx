@@ -110,7 +110,7 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
         <div className="min-w-0 flex-1 space-y-5">
           <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">AMANAH • Front Desk</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">JP MARKETING • Front Desk</p>
               <h1 className="mt-1 text-2xl font-black text-slate-900">{active.label}</h1>
               <p className="mt-1 text-sm text-slate-500">{active.description}</p>
             </div>
