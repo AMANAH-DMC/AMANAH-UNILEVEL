@@ -27,6 +27,7 @@ type MonthlyActivationStatus = { is_active: boolean; status: 'ACTIVE' | 'INACTIV
 type CommissionSummary = {
   unilevel_approved: number;
   positional_approved: number;
+  leadership_approved: number;
   already_claimed: number;
   available_commission: number;
   withdrawal_threshold: number;
@@ -297,7 +298,8 @@ export default function DistributorDashboard({ profile, onSignOut }: { profile: 
                   <div className="mt-4 space-y-4">
                     <div className="flex items-center justify-between gap-4"><span className="text-sm text-slate-500">Approved Unilevel Commission</span><strong className="text-slate-900">{money(summary?.unilevel_approved)}</strong></div>
                     <div className="flex items-center justify-between gap-4"><span className="text-sm text-slate-500">Approved JMO / SMO Commission</span><strong className="text-slate-900">{money(summary?.positional_approved)}</strong></div>
-                    <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-4"><span className="text-sm font-semibold text-slate-700">Total Approved</span><strong className="text-lg text-emerald-900">{money(Number(summary?.unilevel_approved || 0) + Number(summary?.positional_approved || 0))}</strong></div>
+                    <div className="flex items-center justify-between gap-4"><span className="text-sm text-slate-500">Approved Distributor Leadership Bonus</span><strong className="text-slate-900">{money(summary?.leadership_approved)}</strong></div>
+                    <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-4"><span className="text-sm font-semibold text-slate-700">Total Approved</span><strong className="text-lg text-emerald-900">{money(Number(summary?.unilevel_approved || 0) + Number(summary?.positional_approved || 0) + Number(summary?.leadership_approved || 0))}</strong></div>
                   </div>
                 </article>
               </section>
