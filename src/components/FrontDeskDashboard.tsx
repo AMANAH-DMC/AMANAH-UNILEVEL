@@ -153,13 +153,13 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
                     {products.map(product => (
                       <article key={product.product_code} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                         <div className="flex justify-between gap-2">
-                          <div><h3 className="font-bold text-slate-900">{product.name}</h3><p className="text-xs text-slate-400">{product.code}</p></div>
-                          <span className="font-extrabold text-emerald-900">{peso(product.prices[type])}</span>
+                          <div><h3 className="font-bold text-slate-900">{product.name}</h3><p className="text-xs text-slate-400">{product.product_code}</p></div>
+                          <span className="font-extrabold text-emerald-900">{peso(Number(({walk_in:product.walk_in_price,distributor:product.distributor_price,mobile_stockist:product.mobile_stockist_price,branch_operator:product.branch_operator_price,manager:product.manager_price})[type]))}</span>
                         </div>
                         <div className="mt-4 flex items-center justify-between">
-                          <span className="text-xs text-slate-500">Quantity: {cart[product.code] || 0}</span>
+                          <span className="text-xs text-slate-500">Quantity: {cart[product.product_code] || 0}</span>
                           <div className="flex gap-2">
-                            <button aria-label={`Remove one ${product.name}`} onClick={() => add(product.code,-1)} className="rounded-lg border p-2"><Minus size={15}/></button>
+                            <button aria-label={`Remove one ${product.name}`} onClick={() => add(product.product_code,-1)} className="rounded-lg border p-2"><Minus size={15}/></button>
                             <button aria-label={`Add one ${product.name}`} onClick={() => add(product.code,1)} className="rounded-lg bg-emerald-900 p-2 text-white"><Plus size={15}/></button>
                           </div>
                         </div>
