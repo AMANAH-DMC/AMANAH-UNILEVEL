@@ -1369,7 +1369,8 @@ export default function AmanahApp() {
               </div>
 
               {/* Responsive Product Grid */}
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">\n                {!products.length && <div className="sm:col-span-2 lg:col-span-4 rounded-2xl border border-dashed border-emerald-300 bg-white p-10 text-center text-slate-500">JP product album is ready. New products and photos added by an administrator will appear here.</div>}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                {!products.length && <div className="sm:col-span-2 lg:col-span-4 rounded-2xl border border-dashed border-emerald-300 bg-white p-10 text-center text-slate-500">JP product album is ready. New products and photos added by an administrator will appear here.</div>}
                 {products.map((product) => (
                   <article
                     key={product.id}
