@@ -99,8 +99,6 @@ interface MediaItem {
   description: string;
 }
 
-const PRODUCTS_DATA: ProductItem[] = [];
-
 const BENEFITS_DATA = [
   {
     icon: Sprout,
