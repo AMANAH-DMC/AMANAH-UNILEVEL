@@ -30,7 +30,19 @@ export default function FrontDeskDashboard({ profile, onSignOut }: { profile: Pr
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState<{ number: string; total: number; lines: {name:string;qty:number;price:number}[]; customer:string; type:string; date:string } | null>(null);
-  useEffect(() => {\n    let mounted = true;\n    const loadProducts = async () => {\n      if (!supabase) return;\n      const { data, error: queryError } = await supabase.from('jp_products').select('product_code,name,walk_in_price,distributor_price,mobile_stockist_price,branch_operator_price,manager_price,image_url').eq('is_active', true).order('sort_order').order('name');\n      if (!mounted) return;\n      if (queryError) setError('Unable to load JP product catalog: ' + queryError.message);\n      else setProducts((data || []) as Product[]);\n    };\n    void loadProducts();\n    return () => { mounted = false; };\n  }, []);\n  const lines = useMemo(() => products.filter(p => (cart[p.product_code] || 0) > 0).map(p => ({ name:p.name, code:p.product_code, qty:cart[p.product_code], price:Number(({walk_in:p.walk_in_price,distributor:p.distributor_price,mobile_stockist:p.mobile_stockist_price,branch_operator:p.branch_operator_price,manager:p.manager_price})[type]) })), [products,cart,type]);
+  useEffect(() => {
+    let mounted = true;
+    const loadProducts = async () => {
+      if (!supabase) return;
+      const { data, error: queryError } = await supabase.from('jp_products').select('product_code,name,walk_in_price,distributor_price,mobile_stockist_price,branch_operator_price,manager_price,image_url').eq('is_active', true).order('sort_order').order('name');
+      if (!mounted) return;
+      if (queryError) setError('Unable to load JP product catalog: ' + queryError.message);
+      else setProducts((data || []) as Product[]);
+    };
+    void loadProducts();
+    return () => { mounted = false; };
+  }, []);
+  const lines = useMemo(() => products.filter(p => (cart[p.product_code] || 0) > 0).map(p => ({ name:p.name, code:p.product_code, qty:cart[p.product_code], price:Number(({walk_in:p.walk_in_price,distributor:p.distributor_price,mobile_stockist:p.mobile_stockist_price,branch_operator:p.branch_operator_price,manager:p.manager_price})[type]) })), [products,cart,type]);
   const total = lines.reduce((sum, line) => sum + line.qty * line.price, 0);
   const add = (code: string, delta: number) => setCart(current => ({ ...current, [code]: Math.max(0, (current[code] || 0) + delta) }));
 
