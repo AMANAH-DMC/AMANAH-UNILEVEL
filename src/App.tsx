@@ -674,11 +674,15 @@ export default function AmanahApp() {
             aria-label="JP MARKETING Distribution and Marketing Co. Home"
           >
             <div className="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-md border border-amber-400/50 overflow-hidden group-hover:scale-105 transition-transform shrink-0">
-              <img
-                src={BRAND_CONFIG.logoUrl || undefined}
-                alt="JP MARKETING Distribution and Marketing Co. Logo"
-                className="w-full h-full object-contain rounded-lg"
-              />
+              {BRAND_CONFIG.logoUrl ? (
+                <img
+                  src={BRAND_CONFIG.logoUrl}
+                  alt="JP MARKETING logo"
+                  className="w-full h-full object-contain rounded-lg"
+                />
+              ) : (
+                <span className="text-emerald-950 text-sm font-black tracking-tight">JP</span>
+              )}
             </div>
             <div>
               <div className="flex items-center gap-1.5">
