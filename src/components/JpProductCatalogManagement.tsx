@@ -50,7 +50,7 @@ export default function JpProductCatalogManagement() {
   const save = async () => {
     if (!supabase) return;
     if (!draft.product_code.trim() || !/^[a-z0-9_]+$/.test(draft.product_code) || !draft.name.trim()) {
-      setError('Enter a product code using lowercase letters, numbers or underscores, and a product name.'); return;
+      setError('Enter a product code starting with jp_ and using lowercase letters, numbers or underscores, and a product name.'); return;
     }
     setSaving(true); setError(''); setNotice('');
     try {
