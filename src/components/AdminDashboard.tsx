@@ -428,7 +428,7 @@ export default function AdminDashboard({
           <div className="p-6 border-b border-white/10">
             <div className="flex items-center gap-3">
               <div className="h-11 w-11 rounded-xl bg-amber-400 text-emerald-950 grid place-items-center font-black">A</div>
-              <div><p className="font-bold tracking-wide">AMANAH ADMIN</p><p className="text-xs text-emerald-200">Control Center</p></div>
+              <div><p className="font-bold tracking-wide">JP MARKETING ADMIN</p><p className="text-xs text-emerald-200">Control Center</p></div>
             </div>
           </div>
           <div className="px-4 py-4 border-b border-white/10">
@@ -458,7 +458,7 @@ export default function AdminDashboard({
           <div className="mx-auto max-w-7xl space-y-6">
             <DashboardProductHero />
             <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Administration</p><h1 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">{sectionTitle}</h1><p className="mt-1 text-sm text-slate-500">Live records from the AMANAH Supabase database</p></div>
+              <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Administration</p><h1 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">{sectionTitle}</h1><p className="mt-1 text-sm text-slate-500">Live records from the JP MARKETING database</p></div>
               <button onClick={() => void refreshDashboard()} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-60"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh</button>
             </header>
 
